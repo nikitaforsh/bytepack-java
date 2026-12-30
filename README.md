@@ -1,15 +1,23 @@
 # bytepack-java
 
-A compact Java library for storing and retrieving a fixed-width sequence of values packed into a `long`.
+The Java implementation of the [BytePack](https://github.com/nikitaforsh/bytepack) project. It stores and retrieves fixed-width values in a single Java `long` backing field.
 
-> **MVP:** BytePack currently converts values to `long` and stores them using the requested number of bits per value.
+> **MVP:** This implementation currently provides basic fixed-width integer packing for Java. Some features from the Python BytePack repository are not implemented yet.
 
 ## Features
 
-- Construct packed data from a `double[]` or `List<Double>`
-- Read, replace, and append values by index
-- Pack values without external dependencies
-- Java 8-compatible library
+- Create packed data from a `double[]` or `List<Double>`
+- Read values with `get(int index)`
+- Replace values with `set(int index, double value)`
+- Append values with `append(double value)`
+- Get the number of packed values with `size()`
+- Java 8-compatible implementation with no runtime dependencies
+
+## Relationship to BytePack
+
+This repository mirrors the core concept of the Python [BytePack](https://github.com/nikitaforsh/bytepack) library: fixed-width bit packing in a single integer. The Java API is adapted to Java conventions and currently exposes `BytePack` from the `org.nikitaforsh.utils.bytepack.core` package.
+
+The Python repository also includes `QuantedBP` for decimal fixed-point values. The Java repository currently contains an empty `QuantedBP` class and does not implement decimal quantization yet.
 
 ## Requirements
 
